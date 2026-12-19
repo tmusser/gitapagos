@@ -15,16 +15,19 @@ def preflight(exp):
     return oa
 
 
-def optimize(search, budget, oa):
+def optimize(search, budget, oa, section=None):
     exp = search.exp
     if all(row["pass"] for row in search.trials[0]["cases"]):
         return 0
+
+    def expand(candidate):
+        return section.expand(candidate) if section else candidate
 
     class Parents:
         index = 0
 
         def on_proposal_start(self, event):
-            self.index = search.seen[digest(event["parent_candidate"])]
+            self.index = search.seen[digest(expand(event["parent_candidate"]))]
 
     class Quiet:
         # The default logger prints the full, untrusted candidate to the terminal.
@@ -40,7 +43,7 @@ def optimize(search, budget, oa):
             parents.index,
             f"Reflection {len(search.trials)}",
             "GEPA proposed a revision from training feedback.",
-            candidate,
+            expand(candidate),
         )
         row = search.trials[idx]["cases"][example]
         return float(row["pass"]), {
@@ -65,7 +68,7 @@ def optimize(search, budget, oa):
         tracking=oa.TrackingConfig(logger=Quiet()),
     )
     oa.optimize_anything(
-        seed_candidate=search.files[0].copy(),
+        seed_candidate=section.seed() if section else search.files[0].copy(),
         evaluator=evaluate,
         dataset=list(range(len(exp.train))),
         objective=exp.objective,

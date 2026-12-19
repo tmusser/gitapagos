@@ -9,7 +9,9 @@ from pathlib import Path
 from shutil import copyfile
 
 from .engine import Experiment, evolve
+from .registry import inspect_repo, register, repository
 from .report import save
+from .skills import compare_run, configure_skills, inventory, run_skill
 
 STARTER = Path(__file__).parent / "starter"
 
@@ -22,9 +24,10 @@ def parser():
     sub = cli.add_subparsers(dest="command", required=True)
     demo = sub.add_parser("demo", help="run the offline metrics challenge")
     init = sub.add_parser("init", help="copy the editable starter to a new folder")
-    init.add_argument("directory", nargs="?", type=Path, default=Path("my-lab"))
+    init.add_argument("directory", nargs="?", type=Path, default=None)
     run = sub.add_parser("evolve", help="run a trusted folder's experiment.py")
-    run.add_argument("directory", type=Path)
+    run.add_argument("directory", nargs="?", type=Path)
+    configure_skills(sub, init, run)
     run.add_argument(
         "--gepa", action="store_true", help="use the experiment's GEPA reflector"
     )
@@ -79,6 +82,12 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         if args.command == "init":
+            if args.repo is not None:
+                if args.directory is not None:
+                    raise ValueError("Choose a starter directory or --repo, not both.")
+                inventory(register(repository(args.repo)))
+                return 0
+            args.directory = args.directory or Path("my-lab")
             args.directory.mkdir(parents=True, exist_ok=False)
             for name in ("experiment.py", "checks.json"):
                 copyfile(STARTER / name, args.directory / name)
@@ -86,22 +95,37 @@ def main(argv=None):
                 f'Starter ready. Try python -m gitapagos evolve "{args.directory}" --open'
             )
             return 0
+        if args.command == "inspect":
+            inventory(inspect_repo(repository(args.repo)), args.json)
+            return 0
+        if args.command == "compare":
+            compare_run(args.run)
+            return 0
         if args.out is not None and os.path.lexists(args.out):
             raise ValueError(
                 f"Output already exists. Choose a new directory: {args.out}"
             )
         demo = args.command == "demo"
-        root = STARTER if demo else args.directory.resolve()
-        exp = runpy.run_path(str(root / "experiment.py")).get("experiment")
-        if not isinstance(exp, Experiment):
-            raise TypeError("Define experiment = Experiment(...) in experiment.py.")
-        if not demo and args.gepa:
-            print(
-                f"Running GEPA with up to {args.budget} proposals...",
-                file=sys.stderr,
-                flush=True,
-            )
-        report = evolve(exp, root, budget=args.budget, gepa=not demo and args.gepa)
+        if not demo and args.skill:
+            if args.directory:
+                raise ValueError("Choose an experiment directory or --skill.")
+            report = run_skill(args)
+            if report is None:
+                return 0
+        else:
+            if not demo and (not args.directory or args.repo or args.section):
+                raise ValueError("Provide a directory or select --skill NAME.")
+            root = STARTER if demo else args.directory.resolve()
+            exp = runpy.run_path(str(root / "experiment.py")).get("experiment")
+            if not isinstance(exp, Experiment):
+                raise TypeError("Define experiment = Experiment(...) in experiment.py.")
+            if not demo and args.gepa:
+                print(
+                    f"Running GEPA with up to {args.budget} proposals...",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            report = evolve(exp, root, budget=args.budget, gepa=not demo and args.gepa)
         out = save(report, args.out, demo=demo)
         summary(report, out)
         if args.open and not webbrowser.open((out / "report.html").resolve().as_uri()):
