@@ -210,12 +210,14 @@ class Search:
         return current
 
 
-def evolve(exp: Experiment, root: Path, *, budget=8, gepa=False) -> dict:
+def evolve(exp: Experiment, root: Path, *, budget=8, gepa=False, section=None) -> dict:
     """Run one search. No source file is ever written by the engine."""
     if type(budget) is not int or budget < 1:
         raise ValueError("Use a positive integer for --budget.")
     check_cases(exp)
     original = snapshot(Path(root), exp.files)
+    if section is not None and (not gepa or {section.path: section.source} != original):
+        raise ValueError("A scoped edit needs GEPA and the unchanged source skill.")
     # Check the selected engine before even a baseline model call can incur cost.
     if gepa:
         from .reflection import optimize, preflight
@@ -224,7 +226,7 @@ def evolve(exp: Experiment, root: Path, *, budget=8, gepa=False) -> dict:
     elif not callable(exp.propose):
         raise TypeError("Define propose or use --gepa with a reflection model.")
     search = Search(exp, original)
-    winner = optimize(search, budget, oa) if gepa else search.local(budget)
+    winner = optimize(search, budget, oa, section) if gepa else search.local(budget)
 
     # Lock selection before the first holdout call. Never try a runner-up here.
     baseline = search.evaluate(original, exp.holdout)

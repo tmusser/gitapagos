@@ -35,6 +35,7 @@ your cases, agent and evaluator.
 | --- | --- |
 | Experiment offline | Run `python -m gitapagos init my-lab` and edit the starter cases. |
 | Evolve a Markdown skill with an LLM | Try the [GEPA verifier](examples/verify/README.md) with a chat endpoint. |
+| Inspect a skill library | [Link a repo](docs/skills.md) with `python -m gitapagos init --repo ../ai-engineering-skills`, then run `python -m gitapagos inspect`. |
 | Connect an existing agent | Write [a small experiment](docs/experiments.md) for its prompts, tool definitions, skills or planning instructions. |
 
 For a complete local run with a patch you can inspect, start from the repository root.
