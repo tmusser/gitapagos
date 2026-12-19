@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="fog">
+      <stop stop-color="#f0f3df"/>
+      <stop offset="1" stop-color="#f0f3df" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#a8d7bf"/>
+      <stop offset="1" stop-color="#68b5a1"/>
+    </linearGradient>
+    <pattern id="speck" width="12" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".7" fill="#332f1c" opacity=".16"/>
+      <circle cx="8" cy="7" r=".8" fill="#fff" opacity=".24"/>
+    </pattern>
+    <path id="leaf" d="M0 0Q-17-34 14-63Q27-24 0 0Z"/>
+    <path id="palm" d="M0 0Q-30-47 12-92Q15-74 12-58L7-51L13-53Q11-20 0 0Z"/>
+    <path id="wing" d="M0 0Q10-2 15 4Q20-5 30-6Q19-2 15 9Q8 2 0 0Z"/>
+  </defs>
+  <path fill="#ffcf62" d="M218 123a63 63 0 1 0 126 0a63 63 0 1 0-126 0"/>
+  <path fill="url(#speck)" d="M218 123a63 63 0 1 0 126 0a63 63 0 1 0-126 0"/>
+  <g fill="#fffdf1" opacity=".88">
+    <path d="M60 100H280Q280 93 251 93Q241 72 218 83Q190 47 159 83Q128 77 123 92Q69 92 60 100Z"/>
+    <path d="M457 75H640V57Q603 38 582 58Q550 27 526 60Q497 54 492 69Q462 69 457 75Z"/>
+    <path d="M236 116h68q-4-4-33-4t-35 4Z"/>
+  </g>
+  <g fill="#19463c">
+    <use href="#wing" transform="translate(282 34) rotate(8) scale(.82)"/>
+    <use href="#wing" transform="translate(253 48) scale(.54)"/>
+    <use href="#wing" transform="translate(155 126) rotate(10) scale(.7)"/>
+  </g>
+  <path fill="#b4d1b1" d="M0 188Q73 141 130 161L189 145L204 147L237 127L259 132L275 125L310 144L325 140L371 151L470 170L541 123L605 116V212H0Z"/>
+  <path fill="#7fb29d" d="M0 181L98 172L126 162L139 165L203 152L221 156L259 147L309 168L317 166L390 188L525 173L574 143L607 144V214H0Z"/>
+  <path fill="#438776" d="M137 197L165 184L199 181L213 174L240 177L263 186L282 188L304 199M485 193L561 163L600 165V203Z"/>
+  <path fill="url(#sea)" d="M0 197H600V300H0Z"/>
+  <path fill="#f9df99" d="M263 197h47l-21 5 33 3-53 3 48 7-60 2 21 3-46 4 50-11-41-3 29-4-34-2 48-4Z"/>
+  <path d="M147 209h65m-47 6h31m37 21h58m-17 5h46m-233 3h69m-17 11h92m-23 13h46m-80 9h75m54-73h43m27 7h47m-142 16h33m45 54h38" stroke="#eff7df" stroke-width="2" stroke-linecap="round"/>
+  <path fill="#2a6a59" d="M196 300l50-31 17-5 35-24 17-5 19-12 27-3 79 38 31 42Z"/>
+  <path fill="#174c40" d="M238 300l56-36 52-11 56-31 145 1 53-21v98Z"/>
+  <g transform="translate(589 265)" fill="#26604b">
+    <use href="#palm" transform="rotate(-52) scale(1.3)"/>
+    <use href="#palm" transform="rotate(-26) scale(1.4)" fill="#48825a"/>
+    <use href="#palm" transform="rotate(-5) scale(1.8)"/>
+    <use href="#palm" transform="rotate(8) scale(1.4)" fill="#448865"/>
+    <use href="#leaf" transform="rotate(-80) scale(1.35)" fill="#8aaa56"/>
+  </g>
+  <!-- A forked branch, two feet and a long tail -->
+  <path d="M620 191Q484 232 388 216Q335 212 295 191L323 217L281 217Q317 229 362 231Q457 246 620 228Z" fill="#372f28"/>
+  <path d="M620 197Q484 239 389 220Q329 214 307 200L333 221L300 220Q428 252 620 213Z" fill="#75513a"/>
+  <path d="M343 219l47 7m139-5 53-9" stroke="#a2774d" stroke-width="2" stroke-linecap="round"/>
+  <path d="M403 179l-14 39m44-38-11 43m-45-4q9-5 20 3m11 1q11-6 23 2" stroke="#392f25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M434 136l111 53 14 15-49-8 34 15q-66-7-111-30Z" fill="#142e2b"/>
+  <path d="M449 151l92 43-46-9m-24 1 48 17" stroke="#4a6b59" stroke-width="3"/>
+  <!-- Darwin's finch -->
+  <path d="M353 93C353 45 411 37 437 82L465 124L495 168C460 181 448 204 408 200Q338 194 353 93Z" fill="#f5a925"/>
+  <path d="M353 106Q374 132 409 108Q416 163 461 180Q440 201 408 200Q348 193 353 106Z" fill="#ffd264"/>
+  <path d="M356 155Q373 197 419 200Q455 198 471 176Q434 197 398 175Z" fill="#fff3c7"/>
+  <path d="M350 94Q354 57 385 53Q376 46 375 40Q389 38 401 51Q398 40 402 35Q415 47 414 57Q442 63 457 105Q441 98 417 107Q396 128 366 115L358 110Z" fill="#173832"/>
+  <path d="M354 90Q366 64 392 67Q416 66 433 86Q417 78 392 98Q375 110 354 90" fill="#264e41"/>
+  <path d="M389 112Q408 107 417 90Q406 118 387 119Q374 120 366 115Z" fill="#f6e7b4"/>
+  <circle cx="377" cy="85" r="12.5" fill="#ffe4a0"/>
+  <circle cx="377" cy="85" r="9" fill="#101e1c"/>
+  <circle cx="374" cy="82" r="3" fill="white"/>
+  <path d="M356 87Q336 87 321 101L356 104Z" fill="#d77721" stroke="#5e411d" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M322 101L360 103L353 114Q336 112 322 101Z" fill="#ffb33d" stroke="#50341f" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M331 98L349 92" stroke="#ffcf61" stroke-width="3" stroke-linecap="round"/>
+  <path d="M404 125Q411 91 444 105Q471 116 505 182Q478 185 453 175L460 181Q401 166 404 125Z" fill="#193c35"/>
+  <path d="M411 112Q443 84 479 145Q450 127 432 138Q413 140 411 112Z" fill="#37634e"/>
+  <path d="M410 126Q442 124 484 159Q440 140 414 141Z" fill="#efb543"/>
+  <path d="M419 146l46 23m-28-21 46 24m-28-18 33 17" stroke="#65826a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M365 130l3 5m10 8 2 5m-14-1 4 6m16-24 1 4m8 17 3 5m-10 4 3 5" stroke="#df9432" stroke-width="3" stroke-linecap="round"/>
+  <path d="M314 111v-21m-10 10h20" stroke="#136b43" stroke-width="8" stroke-linecap="round" transform="rotate(-13 314 100)"/>
+  <g transform="translate(311 212)">
+    <use href="#leaf" fill="#497d43" transform="rotate(-66) scale(.76)"/>
+    <use href="#leaf" fill="#758f40" transform="rotate(-20) scale(.53)"/>
+    <use href="#leaf" fill="#154c3b" transform="rotate(-123) scale(.76)"/>
+  </g>
+  <g transform="translate(572 309)">
+    <use href="#palm" fill="#0e392e" transform="rotate(-84) scale(1.85)"/>
+    <use href="#palm" fill="#416c3b" transform="rotate(-62) scale(1.35)"/>
+    <use href="#palm" fill="#82a749" transform="rotate(-36) scale(1.1)"/>
+    <use href="#palm" fill="#0e4536" transform="rotate(-12) scale(1.3)"/>
+    <use href="#palm" fill="#386e4a" transform="rotate(25) scale(1.68)"/>
+  </g>
+  <g transform="translate(353 315)">
+    <use href="#leaf" fill="#4f9050" transform="rotate(-71) scale(1.1)"/>
+    <use href="#leaf" fill="#8ca94f" transform="rotate(-33) scale(1.1)"/>
+    <use href="#leaf" fill="#0c392e" transform="rotate(35) scale(1.44)"/>
+  </g>
+  <path d="M0 240Q148 209 187 270L266 300H0Z" fill="#47937e"/>
+  <path fill="url(#fog)" d="M0 0H240V300H0Z"/>
+</svg>

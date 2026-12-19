@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Gitápagos · Field report</title>
+<style>{{style}}</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M9 3a9 9 0 1 1-5 5M3 3v6h6"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="6" cy="19" r="3"/><path d="M6 8v8m12-6c0 6-10 2-12 6"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="34" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M9 7v26M9 25c0-11 20-2 20-16" stroke="#214f3a" stroke-width="4"/>
+        <g fill="#214f3a"><circle cx="9" cy="7" r="5"/><circle cx="9" cy="32" r="5"/></g>
+        <circle cx="29" cy="8" r="7.3" fill="#efad36"/>
+        <path d="M29 5v6m-3-3h6" stroke="#173e30" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      Gitápagos
+    </div>
+    <span class="kicker site">Field report</span>
+    <div class="actions">
+      <button id="replay"><svg><use href="#play"/></svg><span>Replay</span></button>
+      <button id="return" class="primary" hidden>View finalist</button>
+      <button id="save" class="primary"><svg><use href="#download"/></svg><span>Save patch</span></button>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="island">{{island}}</div>
+    <div class="headline">
+      <div class="meta"><span id="decision"></span><span class="kicker" id="engine">{{engine}}</span></div>
+      <h1 id="title"></h1>
+      <p id="goal"></p>
+      <div class="stats">
+        <div><span>Training</span><strong id="train"></strong></div>
+        <div><span>Holdout</span><strong id="holdout"></strong></div>
+        <div><span>Regressions</span><strong id="lost"></strong></div>
+      </div>
+    </div>
+  </section>
+  <p id="verdict" hidden></p>
+  <noscript>Enable JavaScript for the interactive report or open run.json for the raw results.</noscript>
+  <div class="grid">
+    <section class="list" aria-label="Candidate selection">
+      <div class="list-head"><h2>Candidate trail</h2><span id="count"></span></div>
+      <div class="switcher">
+        <button id="prev" aria-label="Previous candidate"><svg><use href="#arrow"/></svg></button>
+        <select id="chooser" aria-label="Candidate"></select>
+        <button id="next" aria-label="Next candidate"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="trials"></div>
+      <p class="hint">Bars show training passes. Select a candidate to inspect its changes.</p>
+    </section>
+    <section class="detail">
+      <div class="intro" aria-live="polite">
+        <div class="meta"><span id="tag" class="kicker"></span><span id="lineage"></span></div>
+        <h2 id="candidate"></h2>
+        <p id="why"></p>
+      </div>
+      <nav aria-label="Candidate evidence">
+        <button data-view="diff">Changes</button>
+        <button data-view="training">Training</button>
+        <button data-view="test">Holdout</button>
+      </nav>
+      <div id="content"></div>
+    </section>
+  </div>
+  <footer>
+    <details>
+      <summary>Run details</summary>
+      <dl id="details"></dl>
+      <p id="rule"></p>
+    </details>
+    <button id="json"><svg><use href="#download"/></svg>Run JSON</button>
+  </footer>
+  <p class="tagline">Survival of the diffest.</p>
+</main>
+<script id="run" type="application/json">{{data}}</script>
+<script>{{script}}</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.gitapagos/
+*.egg-info/
+__pycache__/
+*.py[cod]
+build/
+dist/
+.venv/
+.ruff_cache/
+.env
+.DS_Store

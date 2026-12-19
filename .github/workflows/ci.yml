@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test zero-dependency path
+        run: python -m unittest discover -v
+      - name: Install and exercise the wheel away from the checkout
+        run: |
+          python -m pip install .
+          cd "$RUNNER_TEMP"
+          gitapagos demo --out demo
+          gitapagos init my-lab
+          gitapagos evolve my-lab --out run
+          cmp demo/run.json run/run.json
+          git apply --check --directory=my-lab run/candidate.patch
+          git apply --directory=my-lab run/candidate.patch
+          gitapagos evolve my-lab --out rerun
+          test -s rerun/report.html
+          test ! -e rerun/candidate.patch
+
+  integrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install '.[gepa]' playwright
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - name: Test GEPA, loopback chat and browser report
+        env:
+          GITAPAGOS_BROWSER_TESTS: "1"
+        run: python -m unittest discover -v
