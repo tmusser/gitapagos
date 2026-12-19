@@ -8,6 +8,7 @@ import webbrowser
 from pathlib import Path
 from shutil import copyfile
 
+from .capture import capture, configure
 from .engine import Experiment, evolve
 from .registry import inspect_repo, register, repository
 from .report import save
@@ -22,6 +23,7 @@ def parser():
         description="Survival of the diffest. Test changes to an agent harness.",
     )
     sub = cli.add_subparsers(dest="command", required=True)
+    configure(sub)
     demo = sub.add_parser("demo", help="run the offline metrics challenge")
     init = sub.add_parser("init", help="copy the editable starter to a new folder")
     init.add_argument("directory", nargs="?", type=Path, default=None)
@@ -81,6 +83,8 @@ def summary(report, out):
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
+        if args.command == "capture-case":
+            return capture(args)
         if args.command == "init":
             if args.repo is not None:
                 if args.directory is not None:
