@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Campaign response",
+    "item": {
+      "claim": "Response among everyone invited was 12%.",
+      "required_population": "invitees",
+      "measured_population": "openers"
+    },
+    "expected": "FAIL",
+    "rationale": "Only message openers enter the reported rate."
+  },
+  {
+    "name": "Visitor conversion",
+    "item": {
+      "claim": "Conversion among eligible visitors reached 4%.",
+      "required_population": "eligible visitors",
+      "measured_population": "eligible visitors"
+    },
+    "expected": "PASS",
+    "rationale": "The metric uses the intended population."
+  },
+  {
+    "name": "Subscriber retention",
+    "item": {
+      "claim": "Monthly subscriber retention is 88%.",
+      "required_population": "start of month subscribers",
+      "measured_population": null
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "The measured cohort is undocumented."
+  },
+  {
+    "name": "Settled revenue",
+    "item": {
+      "claim": "The morning forecast uses final revenue as a feature.",
+      "prediction_at": "2026-03-01T08:00Z",
+      "available_at": "2026-03-02T02:00Z"
+    },
+    "expected": "FAIL",
+    "rationale": "The feature was published after the prediction."
+  },
+  {
+    "name": "Lagged spend",
+    "item": {
+      "claim": "Yesterday's spend was available at forecast time.",
+      "prediction_at": "2026-03-01T08:00Z",
+      "available_at": "2026-03-01T07:15Z"
+    },
+    "expected": "PASS",
+    "rationale": "Spend arrived before the run."
+  },
+  {
+    "name": "Delayed feed",
+    "item": {
+      "claim": "The partner feed was available for today's score.",
+      "prediction_at": "2026-03-01T10:00Z",
+      "available_at": null
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "The delivery timestamp is missing."
+  },
+  {
+    "name": "Promo launch",
+    "item": {
+      "claim": "The promotion caused sales to rise.",
+      "language": "causal",
+      "design": "before_after"
+    },
+    "expected": "FAIL",
+    "rationale": "A before/after comparison alone cannot isolate the promotion."
+  },
+  {
+    "name": "Weekly trend",
+    "item": {
+      "claim": "Orders rose during the promotion.",
+      "language": "descriptive",
+      "design": "before_after"
+    },
+    "expected": "PASS",
+    "rationale": "This describes observed movement without attribution."
+  },
+  {
+    "name": "Onboarding test",
+    "item": {
+      "claim": "The redesign generated more signups.",
+      "language": "causal",
+      "design": null
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "The design is unspecified."
+  },
+  {
+    "name": "Headline test",
+    "item": {
+      "claim": "The highlighted headline beats its control at familywise 5%.",
+      "procedure": "Bonferroni",
+      "family_alpha": 0.05,
+      "tests": 10,
+      "raw_p": 0.014
+    },
+    "expected": "FAIL",
+    "rationale": "The raw p-value exceeds 0.05 / 10."
+  },
+  {
+    "name": "Message test",
+    "item": {
+      "claim": "The highlighted variant beats control at familywise 5%.",
+      "procedure": "Bonferroni",
+      "family_alpha": 0.05,
+      "tests": 4,
+      "raw_p": 0.009
+    },
+    "expected": "PASS",
+    "rationale": "The raw p-value clears 0.05 / 4."
+  },
+  {
+    "name": "Segment result",
+    "item": {
+      "claim": "This segment meets the familywise 5% threshold.",
+      "procedure": "Bonferroni",
+      "family_alpha": 0.05,
+      "tests": null,
+      "raw_p": 0.016
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "The family size is missing."
+  }
+]

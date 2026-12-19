@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Classifier performance",
+    "item": {
+      "claim": "The classifier recovered 61% of actual positives.",
+      "required_population": "actual positives",
+      "measured_population": "predicted positives"
+    },
+    "expected": "FAIL",
+    "rationale": "The metric divides by predictions rather than all actual positives."
+  },
+  {
+    "name": "Order tracking",
+    "item": {
+      "claim": "The share of late deliveries among shipped orders was 3%.",
+      "required_population": "shipped orders",
+      "measured_population": "shipped orders"
+    },
+    "expected": "PASS",
+    "rationale": "Both populations include shipped orders."
+  },
+  {
+    "name": "Repeat purchase",
+    "item": {
+      "claim": "Thirty-day repurchase among new customers reached 9%.",
+      "required_population": "new customers",
+      "measured_population": null
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "The report omits who entered the calculation."
+  },
+  {
+    "name": "Renewal risk",
+    "item": {
+      "claim": "Refunds were observable when scoring renewal risk.",
+      "prediction_at": "2026-05-10T12:00Z",
+      "available_at": "2026-05-10T12:01Z"
+    },
+    "expected": "FAIL",
+    "rationale": "Even a one-minute delay makes the feature unavailable."
+  },
+  {
+    "name": "Inventory snapshot",
+    "item": {
+      "claim": "The stock level was published by scoring time.",
+      "prediction_at": "2026-05-10T12:00Z",
+      "available_at": "2026-05-10T12:00Z"
+    },
+    "expected": "PASS",
+    "rationale": "Publication at the inclusive cutoff is allowed."
+  },
+  {
+    "name": "Batch timestamps",
+    "item": {
+      "claim": "The daily export was ready before prediction.",
+      "prediction_at": null,
+      "available_at": "2026-06-30T21:00Z"
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "The prediction cutoff is missing."
+  },
+  {
+    "name": "Member pricing",
+    "item": {
+      "claim": "Membership caused the observed increase in order value.",
+      "language": "causal",
+      "design": "self_selected"
+    },
+    "expected": "FAIL",
+    "rationale": "Self-selection confounds the claim."
+  },
+  {
+    "name": "Newsletter clicks",
+    "item": {
+      "claim": "Subscribers had a higher observed click rate than non-subscribers.",
+      "language": "descriptive",
+      "design": "self_selected"
+    },
+    "expected": "PASS",
+    "rationale": "The difference is explicitly descriptive."
+  },
+  {
+    "name": "Shipping threshold",
+    "item": {
+      "claim": "The new threshold increased conversion.",
+      "language": "causal",
+      "design": null
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "There is no attribution design in the evidence."
+  },
+  {
+    "name": "Landing pages",
+    "item": {
+      "claim": "The selected page won at familywise 1%.",
+      "procedure": "Bonferroni",
+      "family_alpha": 0.01,
+      "tests": 6,
+      "raw_p": 0.004
+    },
+    "expected": "FAIL",
+    "rationale": "0.004 is above 0.01 / 6."
+  },
+  {
+    "name": "Offer test",
+    "item": {
+      "claim": "The selected offer reaches familywise 5%.",
+      "procedure": "Bonferroni",
+      "family_alpha": 0.05,
+      "tests": 5,
+      "raw_p": 0.01
+    },
+    "expected": "PASS",
+    "rationale": "The predeclared inclusive threshold is 0.05 / 5."
+  },
+  {
+    "name": "Search terms",
+    "item": {
+      "claim": "The winning term clears the familywise threshold.",
+      "procedure": "Bonferroni",
+      "family_alpha": 0.05,
+      "tests": 12,
+      "raw_p": null
+    },
+    "expected": "REVIEW_REQUIRED",
+    "rationale": "No raw p-value is supplied."
+  }
+]
