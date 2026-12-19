@@ -65,6 +65,10 @@ Gitápagos is a companion to [AI Engineering Skills](https://github.com/tmusser/
 Use those skills to guide the agent. Use Gitápagos to test proposed changes
 to a copy before editing the skills you depend on.
 
+**Keep a good catch.** The [capture-case companion](docs/capture-case.md) turns
+a correction or a successful review from Claude Code or Codex into a local,
+sanitized example. Preview it or save it for a future evaluation.
+
 **Trust boundary.** Only run experiments you trust. Each experiment is Python
 code. Reports include inputs, expected answers, outputs and diffs. Review them
 before sharing.
