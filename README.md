@@ -29,6 +29,10 @@ The demo uses a deterministic reviewer and 14 synthetic cases. Its 3/6 → 6/6
 holdout result shows how the selection rule works. Real model gains depend on
 your cases, agent and evaluator.
 
+**Can this claim ship?** [Test your reviewer on 24 analytical claims](examples/analytical-integrity/README.md)
+covering denominator errors, forecast leakage, causal language and multiple
+comparisons. Export a blind challenge and score the answers without an API key.
+
 ## Bring your own failures
 
 | I want to… | Start here |
